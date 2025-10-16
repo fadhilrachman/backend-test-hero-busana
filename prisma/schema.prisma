@@ -28,15 +28,16 @@ model users {
 model tasks {
   id          String     @id @default(uuid()) @db.Char(36)
   name        String     @db.VarChar(255)
-  description String     @db.VarChar(255)
+  description String?     @db.VarChar(255)
+  due_date   DateTime?
   created_at  DateTime   @default(now()) @db.Timestamp(0)
   updated_at  DateTime   @updatedAt @db.Timestamp(0)
   deleted_at  DateTime?  @db.Timestamp(0)
   position    Int
-  user_id     String
+  user_id     String?
   status      TaskStatus
 
-  user   users   @relation(fields: [user_id], references: [id])
+  user   users?   @relation(fields: [user_id], references: [id])
 
   task_logs        task_logs[]
 }
@@ -46,8 +47,9 @@ model task_logs {
   user_id     String
   task_id     String
   action      ActivityAction
-  action_date DateTime   
-
+  action_date DateTime   @default(now())
+  from_value  String?
+  after_value String?
   created_at  DateTime   @default(now()) @db.Timestamp(0)
   updated_at  DateTime   @updatedAt @db.Timestamp(0)
   deleted_at  DateTime?  @db.Timestamp(0)
@@ -57,15 +59,16 @@ model task_logs {
 }
 
 enum TaskStatus {
-  pending
+  to_do
   success
-  failed
+  on_progress
 }
 
 enum ActivityAction {
   change_due_date
   change_status
-
+  change_assign
+  create
 }
 
 
