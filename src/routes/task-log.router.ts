@@ -3,6 +3,6 @@ import { getListTaskLog } from "../controllers/task-log.controller";
 
 const router = Router();
 
-router.get("/manager/task-log", getListTaskLog);
+router.get("/task-log", getListTaskLog);
 
 export default router;
